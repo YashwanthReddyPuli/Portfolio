@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #F5F4EF;
+  --text-primary: #202522;
+  --accent-muted: #557568;
+  --accent-secondary: #A9B7AC;
+  --border-hairline: #D9D5CA;
+  --bg-code: #ECEDE7;
+  --text-muted: #777D77;
+  --bg-elevated: #FAF9F6;
+}
+
+.dark {
+  --bg-primary: #141715;
+  --text-primary: #EAE9E3;
+  --accent-muted: #7FA393;
+  --accent-secondary: #4B5F55;
+  --border-hairline: #2B312D;
+  --bg-code: #1B1F1D;
+  --text-muted: #939A94;
+  --bg-elevated: #181C1A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif-editorial {
+    font-family: 'DM Serif Display', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  code, pre, .font-mono-tech {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent-secondary);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-muted);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle editorial paper grain and hairline utilities */
+.editorial-rule {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.editorial-panel {
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-hairline);
+}
+
+.editorial-link {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-secondary);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 180ms ease, color 180ms ease;
+}
+
+.editorial-link:hover {
+  text-decoration-color: var(--accent-muted);
+  color: var(--accent-muted);
+}
+
+/* Print styles for /resume */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
