@@ -2,92 +2,75 @@ import { motion } from 'framer-motion';
 import { PROFILE } from '../data/profile';
 import { SectionHeader } from './SectionHeader';
 
+const ABOUT_DOSSIER = [
+  { label: 'Degree', value: 'B.Tech CSE (AI & ML), 2024–2028' },
+  { label: 'Institution', value: 'CHRIST University, Bengaluru' },
+  { label: 'Focus', value: 'ML, Applied Systems & Data Science' },
+  { label: 'Core stack', value: 'Python, FastAPI, TensorFlow, React' },
+  { label: 'Interests', value: PROFILE.areasOfInterest.join(', ') },
+  { label: 'Exploring', value: PROFILE.currentFocus.join(', ') },
+];
+
 export function About() {
   return (
-    <section id="about" className="editorial-rule mx-auto max-w-6xl px-5 py-20 sm:px-8">
-      <SectionHeader label="01 / ABOUT" heading="A little about my approach." />
+    <section id="about" className="editorial-rule mx-auto max-w-6xl px-6 py-20 sm:px-8">
+      <SectionHeader heading="A little about my approach" />
 
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-        {/* LEFT COLUMN — Narrative */}
+      {/* Editorial Lead Statement */}
+      <motion.p
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.45 }}
+        className="max-w-3xl font-serif-editorial text-2xl leading-[1.35] text-[var(--text-primary)] sm:text-3xl"
+      >
+        Understand the data distribution first, choose the simplest model that respects the
+        constraints, and build systems that hold up in production.
+      </motion.p>
+
+      {/* Balanced 6 / 6 Two-Column Grid */}
+      <div className="mt-10 grid grid-cols-1 items-start gap-12 border-t border-[var(--border-hairline)] pt-10 lg:grid-cols-12">
+        {/* LEFT COLUMN — Narrative Prose */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.45 }}
-          className="space-y-5 lg:col-span-7"
+          className="min-w-0 space-y-5 lg:col-span-6"
         >
           {PROFILE.aboutParagraphs.map((paragraph, index) => (
             <p
               key={index}
-              className="text-base leading-[1.78] text-[var(--text-primary)]"
+              className="max-w-[60ch] text-base leading-[1.75] text-[var(--text-primary)]"
             >
               {paragraph}
             </p>
           ))}
-
-          <div className="border-l-2 border-[var(--accent-muted)] pl-4 pt-1">
-            <p className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[var(--accent-muted)]">
-              Guiding Principle
-            </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
-              Understand the data distribution first, choose the simplest model that respects the
-              problem constraints, and measure system behavior honestly.
-            </p>
-          </div>
         </motion.div>
 
-        {/* RIGHT COLUMN — Technical Metadata & Focus */}
+        {/* RIGHT COLUMN — Uniform Hairlined Dossier */}
         <motion.aside
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.45, delay: 0.06 }}
-          className="space-y-6 lg:col-span-5"
+          className="min-w-0 lg:col-span-6"
         >
-          <div className="editorial-panel p-5">
-            <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--accent-muted)]">
-              Profile Metadata
-            </h3>
-            <dl className="mt-3 divide-y divide-[var(--border-hairline)]">
-              {PROFILE.metadataNotes.map((item) => (
-                <div key={item.label} className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:justify-between">
-                  <dt className="font-mono-tech text-[11px] text-[var(--text-muted)]">{item.label}</dt>
-                  <dd className="font-mono-tech text-xs font-medium text-[var(--text-primary)] sm:text-right">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="border-t border-[var(--border-hairline)] pt-4">
-              <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--accent-muted)]">
-                Areas of Interest
-              </h3>
-              <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-[var(--text-primary)]">
-                {PROFILE.areasOfInterest.map((area) => (
-                  <li key={area} className="font-mono-tech text-xs">
-                    · {area}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="border-t border-[var(--border-hairline)] pt-4">
-              <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--accent-muted)]">
-                Current Learning Focus
-              </h3>
-              <ul className="mt-2.5 space-y-1.5 text-sm text-[var(--text-muted)]">
-                {PROFILE.currentFocus.map((focus) => (
-                  <li key={focus} className="flex items-start gap-2">
-                    <span className="font-mono-tech text-xs text-[var(--accent-muted)]">-&gt;</span>
-                    <span>{focus}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <dl className="divide-y divide-[var(--border-hairline)] border-b border-[var(--border-hairline)]">
+            {ABOUT_DOSSIER.map((row) => (
+              <div
+                key={row.label}
+                className="grid grid-cols-1 gap-1 py-3 first:pt-0 sm:grid-cols-12 sm:gap-4"
+              >
+                <dt className="font-mono-tech text-xs text-[var(--text-muted)] sm:col-span-4">
+                  {row.label}
+                </dt>
+                <dd className="text-sm leading-relaxed text-[var(--text-primary)] sm:col-span-8">
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </motion.aside>
       </div>
     </section>

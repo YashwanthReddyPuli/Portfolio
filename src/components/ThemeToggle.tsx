@@ -3,8 +3,8 @@ import { Moon, Sun } from 'lucide-react';
 
 export function ThemeToggle() {
   const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return localStorage.getItem('yr-theme') === 'dark';
+    if (typeof window === 'undefined') return true;
+    return localStorage.getItem('yr-theme') !== 'light';
   });
 
   useEffect(() => {
@@ -24,10 +24,10 @@ export function ThemeToggle() {
       onClick={() => setIsDark((prev) => !prev)}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="inline-flex items-center gap-1.5 border border-[var(--border-hairline)] px-2.5 py-1 text-[11px] font-mono-tech uppercase tracking-wider text-[var(--text-muted)] transition-colors hover:border-[var(--accent-muted)] hover:text-[var(--text-primary)]"
+      className="inline-flex items-center gap-1.5 rounded border border-[var(--border-hairline)] px-2.5 py-1 font-mono-tech text-xs text-[var(--text-muted)] transition-[border-color,color,transform] hover:border-[var(--accent-muted)] hover:text-[var(--text-primary)] active:scale-[0.98]"
     >
-      {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-      <span className="hidden sm:inline">{isDark ? 'Light' : 'Paper'}</span>
+      {isDark ? <Sun className="h-3.5 w-3.5" aria-hidden="true" /> : <Moon className="h-3.5 w-3.5" aria-hidden="true" />}
+      <span className="hidden sm:inline">{isDark ? 'Light' : 'Dark'}</span>
     </button>
   );
 }

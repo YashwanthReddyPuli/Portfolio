@@ -8,8 +8,6 @@ const NAV_ITEMS = [
   { label: 'About', hash: '#about' },
   { label: 'Projects', hash: '#projects' },
   { label: 'Expertise', hash: '#expertise' },
-  { label: 'Research', hash: '#research' },
-  { label: 'Education', hash: '#education' },
   { label: 'Contact', hash: '#contact' },
 ];
 
@@ -34,18 +32,18 @@ export function Navbar() {
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-primary)]/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-8">
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-muted)]"
+          className="font-serif-editorial text-lg tracking-normal text-[var(--text-primary)] transition-colors hover:text-[var(--accent-muted)]"
         >
-          YASHWANTH REDDY
+          Yashwanth Reddy
         </Link>
 
         {/* Desktop Nav */}
         <nav aria-label="Primary Navigation" className="hidden items-center gap-6 md:flex">
-          <ul className="flex items-center gap-5 text-xs font-medium text-[var(--text-muted)]">
+          <ul className="flex items-center gap-6 text-sm text-[var(--text-muted)]">
             {NAV_ITEMS.map((item) => (
               <li key={item.hash}>
                 <button
@@ -59,9 +57,9 @@ export function Navbar() {
             ))}
           </ul>
 
-          <span className="h-3.5 w-px bg-[var(--border-hairline)]" aria-hidden="true" />
+          <span className="h-4 w-px bg-[var(--border-hairline)]" aria-hidden="true" />
 
-          <div className="flex items-center gap-4 font-mono-tech text-[11px] uppercase tracking-wider">
+          <div className="flex items-center gap-4 text-sm">
             <Link
               to={PROFILE.resumeRoute}
               className="text-[var(--text-primary)] underline decoration-[var(--accent-secondary)] underline-offset-4 transition-colors hover:text-[var(--accent-muted)]"
@@ -71,7 +69,7 @@ export function Navbar() {
             <a
               href={PROFILE.githubUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
             >
               GitHub
@@ -81,14 +79,14 @@ export function Navbar() {
         </nav>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-2.5 md:hidden">
+        <div className="flex items-center gap-3 md:hidden">
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="border border-[var(--border-hairline)] p-1.5 text-[var(--text-primary)]"
+            className="rounded border border-[var(--border-hairline)] p-2 text-[var(--text-primary)]"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -97,7 +95,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-primary)] px-5 py-5 md:hidden">
+        <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-primary)] px-6 py-4 md:hidden">
           <ul className="space-y-3 text-sm">
             {NAV_ITEMS.map((item) => (
               <li key={item.hash}>
@@ -111,7 +109,7 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <div className="mt-4 flex items-center gap-5 border-t border-[var(--border-hairline)] pt-4 font-mono-tech text-xs uppercase tracking-wider">
+          <div className="mt-4 flex items-center gap-6 border-t border-[var(--border-hairline)] pt-4 text-sm">
             <Link
               to={PROFILE.resumeRoute}
               onClick={() => setMobileOpen(false)}
@@ -122,7 +120,7 @@ export function Navbar() {
             <a
               href={PROFILE.githubUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="editorial-link text-[var(--text-muted)]"
             >
               GitHub

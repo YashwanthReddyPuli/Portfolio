@@ -1,56 +1,69 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-primary: #F5F4EF;
-  --text-primary: #202522;
-  --accent-muted: #557568;
-  --accent-secondary: #A9B7AC;
-  --border-hairline: #D9D5CA;
-  --bg-code: #ECEDE7;
-  --text-muted: #777D77;
-  --bg-elevated: #FAF9F6;
+  --bg-primary: #F8F8F6;
+  --text-primary: #111111;
+  --accent-muted: #D94E28;
+  --accent-secondary: #E8A895;
+  --border-hairline: #E5E5E0;
+  --bg-code: #F1F1EE;
+  --text-muted: #666666;
+  --bg-elevated: #FFFFFF;
+  --dot-close: #E07A6E;
+  --dot-min: #E5B85C;
+  --dot-max: #6BB07B;
 }
 
 .dark {
-  --bg-primary: #141715;
-  --text-primary: #EAE9E3;
-  --accent-muted: #7FA393;
-  --accent-secondary: #4B5F55;
-  --border-hairline: #2B312D;
-  --bg-code: #1B1F1D;
-  --text-muted: #939A94;
-  --bg-elevated: #181C1A;
+  --bg-primary: #0D0D0D;
+  --text-primary: #F5F5F4;
+  --accent-muted: #F0643E;
+  --accent-secondary: #7C3622;
+  --border-hairline: #262626;
+  --bg-code: #141414;
+  --text-muted: #9A9A9A;
+  --bg-elevated: #161616;
+  --dot-close: #C96A5F;
+  --dot-min: #CCA352;
+  --dot-max: #5D996B;
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  html,
+  body {
+    overflow-x: clip;
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
     line-height: 1.65;
-    overflow-x: hidden;
   }
 
   h1, h2, h3, .font-serif-editorial {
-    font-family: 'DM Serif Display', Georgia, serif;
-    letter-spacing: -0.015em;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    overflow-wrap: break-word;
+    min-width: 0;
   }
 
   code, pre, .font-mono-tech {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
   }
 
   ::selection {
-    background-color: var(--accent-secondary);
-    color: var(--text-primary);
+    background-color: var(--accent-muted);
+    color: var(--bg-elevated);
   }
 
   :focus-visible {
@@ -70,7 +83,6 @@
   }
 }
 
-/* Subtle editorial paper grain and hairline utilities */
 .editorial-rule {
   border-top: 1px solid var(--border-hairline);
 }
@@ -93,11 +105,10 @@
   color: var(--accent-muted);
 }
 
-/* Print styles for /resume */
 @media print {
   body {
-    background: #ffffff !important;
-    color: #000000 !important;
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
   }
   .no-print {
     display: none !important;

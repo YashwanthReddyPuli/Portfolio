@@ -98,7 +98,9 @@ export function Resume() {
                 <span className="font-mono-tech text-xs font-medium text-[var(--text-primary)]">
                   {g.category}:{' '}
                 </span>
-                <span className="text-[var(--text-muted)]">{g.items.join(', ')}</span>
+                <span className="text-[var(--text-muted)]">
+                  {g.items.map((item) => item.name).join(', ')}
+                </span>
               </p>
             ))}
           </div>
