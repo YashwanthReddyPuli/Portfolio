@@ -1,32 +1,6 @@
-# React + TypeScript + Vite
+# P Balaji Yashwanth Reddy
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+B.Tech CSE (AI & ML) student at CHRIST University, Bengaluru, focused on Machine Learning, Applied Systems, and Data Science.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- **LinkedIn:** [P Balaji Yashwanth Reddy](https://www.linkedin.com/in/p-balaji-yashwanth-reddy-455586315/)
+- **Email:** [yashureddy4044@gmail.com](mailto:yashureddy4044@gmail.com)

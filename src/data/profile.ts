@@ -25,7 +25,7 @@ export const PROFILE: ProfileConfig = {
   degree: 'B.Tech CSE (AI & ML)',
   university: 'CHRIST University, Bengaluru',
   location: 'Bengaluru, India',
-  headline: ['Exploring data.', 'Building intelligent systems.'],
+  headline: ['Understanding data.', 'Building intelligence.'],
   subheadline:
     'Interested in machine learning, statistical learning and transforming data into meaningful insights and intelligent applications.',
   supportingIntro:
