@@ -14,6 +14,8 @@ export interface ProfileConfig {
   githubUrl: string;
   linkedinUrl: string;
   resumeRoute: string;
+  resumePdfPath: string;
+  resumeFileName: string;
   currentFocus: string[];
   areasOfInterest: string[];
   metadataNotes: { label: string; value: string }[];
@@ -39,6 +41,8 @@ export const PROFILE: ProfileConfig = {
   githubUrl: 'https://github.com/YashwanthReddyPuli',
   linkedinUrl: 'https://www.linkedin.com/in/p-balaji-yashwanth-reddy-455586315/',
   resumeRoute: '/resume',
+  resumePdfPath: '/P_Balaji_Yashwanth_Reddy_Resume.pdf',
+  resumeFileName: 'P_Balaji_Yashwanth_Reddy_Resume.pdf',
   currentFocus: [
     'Sensor-fusion ML & edge inference',
     'Semantic caching & LLM routing systems',

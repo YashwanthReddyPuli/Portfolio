@@ -60,12 +60,13 @@ export function Navbar() {
           <span className="h-4 w-px bg-[var(--border-hairline)]" aria-hidden="true" />
 
           <div className="flex items-center gap-4 text-sm">
-            <Link
-              to={PROFILE.resumeRoute}
+            <a
+              href={PROFILE.resumePdfPath}
+              download={PROFILE.resumeFileName}
               className="text-[var(--text-primary)] underline decoration-[var(--accent-secondary)] underline-offset-4 transition-colors hover:text-[var(--accent-muted)]"
             >
               Resume
-            </Link>
+            </a>
             <a
               href={PROFILE.githubUrl}
               target="_blank"
@@ -110,13 +111,14 @@ export function Navbar() {
             ))}
           </ul>
           <div className="mt-4 flex items-center gap-6 border-t border-[var(--border-hairline)] pt-4 text-sm">
-            <Link
-              to={PROFILE.resumeRoute}
+            <a
+              href={PROFILE.resumePdfPath}
+              download={PROFILE.resumeFileName}
               onClick={() => setMobileOpen(false)}
               className="editorial-link text-[var(--text-primary)]"
             >
               Resume
-            </Link>
+            </a>
             <a
               href={PROFILE.githubUrl}
               target="_blank"

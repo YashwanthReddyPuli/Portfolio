@@ -1,7 +1,6 @@
 import { Fragment, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, FileText } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
 type WorkflowStage = 'DATA' | 'PREPROCESSING' | 'MODEL' | 'EVALUATION';
@@ -215,13 +214,14 @@ export function Hero() {
               <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
 
-            <Link
-              to={PROFILE.resumeRoute}
+            <a
+              href={PROFILE.resumePdfPath}
+              download={PROFILE.resumeFileName}
               className="inline-flex items-center gap-2 rounded-md border border-[var(--border-hairline)] px-4 py-3 font-mono-tech text-xs text-[var(--text-primary)] transition-[border-color,color,transform] hover:border-[var(--accent-muted)] hover:text-[var(--accent-muted)] active:scale-[0.98]"
             >
-              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Resume</span>
-            </Link>
+            </a>
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-[var(--border-hairline)] pt-5 font-mono-tech text-xs">

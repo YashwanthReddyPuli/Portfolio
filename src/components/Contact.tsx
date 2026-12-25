@@ -1,5 +1,4 @@
-import { ArrowUpRight, FileText, Mail } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowUpRight, Download, Mail } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { SectionHeader } from './SectionHeader';
 
@@ -51,15 +50,16 @@ export function Contact() {
               </span>
             </a>
 
-            <Link
-              to={PROFILE.resumeRoute}
+            <a
+              href={PROFILE.resumePdfPath}
+              download={PROFILE.resumeFileName}
               className="flex items-center justify-between px-4 py-4 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-primary)]"
             >
               <span>Curriculum vitae</span>
               <span className="inline-flex items-center gap-1 text-[var(--accent-muted)]">
-                View / Print resume <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                Download PDF <Download className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
-            </Link>
+            </a>
           </div>
         </div>
       </div>
