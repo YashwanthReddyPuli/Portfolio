@@ -2,6 +2,7 @@ import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
+import { CaseStudy } from './pages/CaseStudy';
 import { Home } from './pages/Home';
 import { Resume } from './pages/Resume';
 
@@ -17,6 +18,7 @@ export function App() {
           <div className="flex-1">
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/work/:slug" element={<CaseStudy />} />
               <Route path="/resume" element={<Resume />} />
               <Route path="*" element={<Home />} />
             </Routes>

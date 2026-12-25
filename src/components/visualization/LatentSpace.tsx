@@ -9,7 +9,7 @@ export interface LatentSpaceProps {
 }
 
 /**
- * Stage A — Particle Morphing Sculpture (Anatomical Brain ↔ YR. Monogram).
+ * Brain, eye, sound wave and YR. particle sculpture.
  * Seamless transparent canvas with zero borders, captions, labels, or popups.
  */
 export function LatentSpace({ className = '' }: LatentSpaceProps) {
@@ -22,7 +22,7 @@ export function LatentSpace({ className = '' }: LatentSpaceProps) {
   const handleTogglePause = useCallback(() => {
     const scene = sceneRef.current;
     if (!scene) return;
-    setPaused(scene.togglePause());
+    scene.togglePause();
   }, []);
 
   useEffect(() => {
@@ -36,6 +36,7 @@ export function LatentSpace({ className = '' }: LatentSpaceProps) {
         if (cancelled || !hostRef.current) return;
         try {
           sceneRef.current = new SceneClass(hostRef.current, {
+            onPauseChange: setPaused,
             onReady: () => {
               if (!cancelled) setReady(true);
             },
@@ -64,7 +65,7 @@ export function LatentSpace({ className = '' }: LatentSpaceProps) {
   return (
     <div
       className={`relative w-full ${className}`}
-      aria-label="3D particle morphing sculpture transitioning between a human brain and the YR monogram"
+      aria-label="3D particle morphing sculpture transitioning through a brain, an eye, an audio waveform and the YR monogram"
     >
       <div
         ref={hostRef}
@@ -81,7 +82,7 @@ export function LatentSpace({ className = '' }: LatentSpaceProps) {
           <button
             type="button"
             onClick={handleTogglePause}
-            aria-label={paused ? 'Resume animation' : 'Pause animation'}
+            aria-label={paused ? 'Play animation' : 'Pause animation'}
             aria-pressed={paused}
             className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] text-[var(--color-text-muted)] opacity-60 transition-[opacity,color] duration-[var(--duration-micro)] hover:text-[var(--color-text)] hover:opacity-100 focus-visible:opacity-100"
           >

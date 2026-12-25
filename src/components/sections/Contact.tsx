@@ -9,18 +9,18 @@ export function Contact() {
   return (
     <section id="contact" className="ds-section">
       <Container>
-        <div className="mb-12 border-b border-[var(--color-border)] pb-8 md:mb-16">
-          <SectionLabel index="04" label="Contact" />
-          <SectionHeading>Let&apos;s work on something interesting</SectionHeading>
+        <div className="mb-12 border-b border-[var(--color-border)] pb-8 md:mb-14">
+          <SectionLabel label="Contact" />
+          <SectionHeading>Get in touch</SectionHeading>
         </div>
 
         <div className="ds-grid items-start">
           <div className="col-span-4 min-w-0 md:col-span-4 lg:col-span-7">
             <p className="type-body max-w-xl">
-              I am open to Machine Learning, Data Science, and Applied AI internships,
-              research collaborations, and technically grounded engineering projects.
+              Open to ML, data science, and applied AI internships or research
+              collaborations.
             </p>
-            <div className="mt-8">
+            <div className="mt-7">
               <TextLink
                 href={`mailto:${SOCIAL.email}`}
                 className="font-[var(--font-display)] text-2xl font-medium tracking-[-0.02em] text-[var(--color-text)] sm:text-3xl"
@@ -41,12 +41,12 @@ export function Contact() {
                 href={SOCIAL.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-[56px] items-center justify-between px-5 py-4 font-[var(--font-mono)] text-xs text-[var(--color-text)] transition-colors duration-[var(--duration-micro)] hover:bg-[var(--color-bg-secondary)]"
+                className="group flex min-h-[54px] items-center justify-between px-5 py-3.5 text-sm text-[var(--color-text)] transition-colors duration-[var(--duration-micro)] hover:bg-[var(--color-bg-secondary)]"
               >
                 <span>GitHub</span>
                 <span className="inline-flex items-center gap-1.5 text-[var(--color-accent)]">
-                  <span>View repositories</span>
-                  <ArrowUpRight className="ds-icon-shift-ur h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Repositories</span>
+                  <ArrowUpRight className="ds-icon-shift-ur h-4 w-4" aria-hidden="true" />
                 </span>
               </a>
 
@@ -54,24 +54,24 @@ export function Contact() {
                 href={SOCIAL.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-[56px] items-center justify-between px-5 py-4 font-[var(--font-mono)] text-xs text-[var(--color-text)] transition-colors duration-[var(--duration-micro)] hover:bg-[var(--color-bg-secondary)]"
+                className="group flex min-h-[54px] items-center justify-between px-5 py-3.5 text-sm text-[var(--color-text)] transition-colors duration-[var(--duration-micro)] hover:bg-[var(--color-bg-secondary)]"
               >
                 <span>LinkedIn</span>
                 <span className="inline-flex items-center gap-1.5 text-[var(--color-accent)]">
-                  <span>Connect</span>
-                  <ArrowUpRight className="ds-icon-shift-ur h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Profile</span>
+                  <ArrowUpRight className="ds-icon-shift-ur h-4 w-4" aria-hidden="true" />
                 </span>
               </a>
 
               <a
                 href={SOCIAL.resumePdfPath}
                 download={SOCIAL.resumeFileName}
-                className="group flex min-h-[56px] items-center justify-between px-5 py-4 font-[var(--font-mono)] text-xs text-[var(--color-text)] transition-colors duration-[var(--duration-micro)] hover:bg-[var(--color-bg-secondary)]"
+                className="group flex min-h-[54px] items-center justify-between px-5 py-3.5 text-sm text-[var(--color-text)] transition-colors duration-[var(--duration-micro)] hover:bg-[var(--color-bg-secondary)]"
               >
-                <span>Curriculum vitae</span>
+                <span>Resume</span>
                 <span className="inline-flex items-center gap-1.5 text-[var(--color-accent)]">
                   <span>Download PDF</span>
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Download className="h-4 w-4" aria-hidden="true" />
                 </span>
               </a>
             </div>

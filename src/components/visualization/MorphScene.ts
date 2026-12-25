@@ -2,12 +2,14 @@ import * as THREE from 'three';
 import {
   detectMorphBudget,
   MORPH_SETTINGS,
+  MORPH_SEQUENCE,
   prefersReducedMotion,
   type MorphShapeId,
 } from './config/morphSettings';
 import morphFrag from './shaders/morph.frag.glsl?raw';
 import morphVert from './shaders/morph.vert.glsl?raw';
 import { sampleBrainMesh } from './utils/sampleBrainMesh';
+import { sampleSignal } from './utils/sampleSignals';
 import { sampleMonogram } from './utils/sampleMonogram';
 import { createSeededRandom } from './utils/seededRandom';
 import type { SampledShape } from './utils/spatialSort';
@@ -21,7 +23,16 @@ function hexToSrgbVec3(hex: string): THREE.Vector3 {
   );
 }
 
+// Shader channels: brain, iris, audio. The monogram has no special deformation.
+const shapeWeights = {
+  brain: new THREE.Vector3(1, 0, 0),
+  eye: new THREE.Vector3(0, 1, 0),
+  wave: new THREE.Vector3(0, 0, 1),
+  monogram: new THREE.Vector3(),
+};
+
 export interface MorphSceneCallbacks {
+  onPauseChange: (paused: boolean) => void;
   onReady: (activeShape: MorphShapeId) => void;
   onShapeChange: (activeShape: MorphShapeId) => void;
   onError: () => void;
@@ -48,8 +59,8 @@ export class MorphScene {
 
   private isPaused = false;
   private reducedMotion: boolean;
-  private isVisible = true;
-  private isTabVisible = true;
+  private isVisible = false;
+  private isTabVisible = !document.hidden;
   private isDisposed = false;
 
   private rafId = 0;
@@ -60,6 +71,8 @@ export class MorphScene {
   private pixelRatio = 1;
   private isMobile = false;
 
+  private hovering = false;
+  private hover = 0;
   private pointerNormX = 0;
   private pointerNormY = 0;
   private smoothPointerX = 0;
@@ -115,19 +128,16 @@ export class MorphScene {
 
     this.intersectionObserver = new IntersectionObserver(
       (entries) => {
-        const entry = entries[0];
-        this.isVisible = entry ? entry.isIntersecting : true;
-        if (this.isVisible && this.isTabVisible && !this.isDisposed) {
-          this.lastTime = performance.now();
-          this.ensureLoop();
-        }
+        this.isVisible = entries[entries.length - 1].isIntersecting;
+        this.syncLoop();
       },
-      { threshold: 0.02 }
+      { threshold: 0 }
     );
     this.intersectionObserver.observe(container);
 
     document.addEventListener('visibilitychange', this.handleVisibilityChange);
-    window.addEventListener('pointermove', this.handlePointerMove, { passive: true });
+    this.renderer.domElement.addEventListener('pointerleave', this.handleLeave);
+    this.renderer.domElement.addEventListener('pointermove', this.handlePointerMove, { passive: true });
     this.renderer.domElement.addEventListener('click', this.handleClick);
 
     if (window.matchMedia) {
@@ -146,6 +156,8 @@ export class MorphScene {
       ]);
       if (this.isDisposed) return;
 
+      this.shapes.eye = sampleSignal('eye', particleCount);
+      this.shapes.wave = sampleSignal('wave', particleCount);
       this.shapes.brain = brain;
       this.shapes.monogram = monogram;
 
@@ -173,6 +185,9 @@ export class MorphScene {
         depthWrite: false,
         blending: THREE.NormalBlending,
         uniforms: {
+          uFrom: { value: shapeWeights.brain },
+          uTo: { value: shapeWeights.monogram },
+          uHover: { value: 0 },
           uTime: { value: 0 },
           uProgress: { value: 0 },
           uPixelRatio: { value: this.pixelRatio },
@@ -195,9 +210,10 @@ export class MorphScene {
       this.points.frustumCulled = false;
       this.rootGroup.add(this.points);
 
+      this.callbacks.onPauseChange(this.isPaused);
       this.callbacks.onReady('brain');
       this.renderFrame(0);
-      this.ensureLoop();
+      this.syncLoop();
     } catch {
       if (!this.isDisposed) {
         this.callbacks.onError();
@@ -205,35 +221,16 @@ export class MorphScene {
     }
   }
 
-  public togglePause(): boolean {
+  public togglePause(): void {
     this.isPaused = !this.isPaused;
-    if (!this.isPaused && this.isVisible && this.isTabVisible && !this.isDisposed) {
-      this.lastTime = performance.now();
-      this.ensureLoop();
-    }
-    return this.isPaused;
+    this.callbacks.onPauseChange(this.isPaused);
+    this.syncLoop();
   }
 
   public triggerNextMorph(): void {
     if (this.isDisposed || !this.geometry || !this.material) return;
-    if (this.reducedMotion) {
-      const next: MorphShapeId = this.currentShape === 'brain' ? 'monogram' : 'brain';
-      this.prepareTransition(this.currentShape, next);
-      this.currentShape = next;
-      this.targetShape = next;
-      this.isMorphing = false;
-      this.morphProgress = 0;
-      this.material.uniforms.uProgress.value = 1;
-      this.rootGroup.rotation.y = next === 'brain' ? 0.92 : -0.06;
-      this.rootGroup.rotation.x = next === 'brain' ? 0.14 : 0.03;
-      this.callbacks.onShapeChange(next);
-      this.renderFrame(0);
-      return;
-    }
-
-    if (this.isMorphing) return;
-    const next: MorphShapeId = this.currentShape === 'brain' ? 'monogram' : 'brain';
-    this.startMorph(next);
+    if (this.isMorphing || this.isPaused) return;
+    this.startMorph();
   }
 
   private prepareTransition(fromId: MorphShapeId, toId: MorphShapeId): void {
@@ -242,6 +239,10 @@ export class MorphScene {
     const to = this.shapes[toId];
     if (!from || !to) return;
 
+    if (this.material) {
+      this.material.uniforms.uFrom.value = shapeWeights[fromId];
+      this.material.uniforms.uTo.value = shapeWeights[toId];
+    }
     const pFrom = this.geometry.getAttribute('aPositionFrom') as THREE.BufferAttribute;
     const pTo = this.geometry.getAttribute('aPositionTo') as THREE.BufferAttribute;
     const nFrom = this.geometry.getAttribute('aNormalFrom') as THREE.BufferAttribute;
@@ -267,13 +268,14 @@ export class MorphScene {
     dAttr.needsUpdate = true;
   }
 
-  private startMorph(next: MorphShapeId): void {
+  private startMorph(): void {
+    const next = MORPH_SEQUENCE[(MORPH_SEQUENCE.indexOf(this.currentShape) + 1) % MORPH_SEQUENCE.length];
     this.prepareTransition(this.currentShape, next);
     this.targetShape = next;
     this.isMorphing = true;
     this.morphProgress = 0;
     this.holdElapsed = 0;
-    this.ensureLoop();
+    if (this.material) this.material.uniforms.uProgress.value = 0;
   }
 
   private updateCameraDistance(): void {
@@ -296,11 +298,8 @@ export class MorphScene {
   };
 
   private handleVisibilityChange = (): void => {
-    this.isTabVisible = document.visibilityState === 'visible';
-    if (this.isTabVisible && this.isVisible && !this.isDisposed) {
-      this.lastTime = performance.now();
-      this.ensureLoop();
-    }
+    this.isTabVisible = !document.hidden;
+    this.syncLoop();
   };
 
   private handleReducedMotionChange = (e: MediaQueryListEvent): void => {
@@ -308,6 +307,7 @@ export class MorphScene {
     if (this.material) {
       this.material.uniforms.uMotionScale.value = this.reducedMotion ? 0 : 1;
     }
+    // Motion preferences affect decoration, never playback or the manual pause state.
     this.renderFrame(0);
   };
 
@@ -332,82 +332,109 @@ export class MorphScene {
   private handlePointerMove = (e: PointerEvent): void => {
     if (this.isDisposed || !this.isVisible) return;
     const rect = this.container.getBoundingClientRect();
-    const nx = ((e.clientX - (rect.left + rect.width * 0.5)) / Math.max(window.innerWidth * 0.5, 1));
-    const ny = -((e.clientY - (rect.top + rect.height * 0.5)) / Math.max(window.innerHeight * 0.5, 1));
-    this.pointerNormX = THREE.MathUtils.clamp(nx, -1, 1);
-    this.pointerNormY = THREE.MathUtils.clamp(ny, -1, 1);
+    if (e.pointerType === 'touch' || !rect.width || !rect.height) return;
+    this.hovering = true;
+    this.pointerNormX = 2 * (e.clientX - rect.left) / rect.width - 1;
+    this.pointerNormY = 1 - 2 * (e.clientY - rect.top) / rect.height;
+  };
+
+  private handleLeave = (): void => {
+    this.hovering = false;
   };
 
   private handleClick = (): void => {
     this.triggerNextMorph();
   };
 
-  private ensureLoop(): void {
-    if (this.rafId || this.isDisposed) return;
-    this.lastTime = performance.now();
-    this.rafId = window.requestAnimationFrame(this.tick);
+  private get canPlay(): boolean {
+    return !!this.material && !this.isDisposed && this.isVisible && this.isTabVisible
+      && !this.isPaused;
+  }
+
+  // Only this method owns frame scheduling. Switching shapes never starts a second loop.
+  private syncLoop(): void {
+    if (!this.canPlay) {
+      if (this.rafId) cancelAnimationFrame(this.rafId);
+      this.rafId = 0;
+      this.lastTime = 0;
+    } else if (!this.rafId) {
+      if (!this.lastTime) this.lastTime = performance.now();
+      this.rafId = requestAnimationFrame(this.tick);
+    }
   }
 
   private tick = (now: number): void => {
     this.rafId = 0;
-    if (this.isDisposed || !this.isVisible || !this.isTabVisible) return;
-    const rawDt = (now - this.lastTime) / 1000;
-    const dt = Math.min(0.05, Math.max(0.001, rawDt));
+    if (!this.canPlay) return;
+    const dt = Math.max(0, now - this.lastTime) / 1000;
     this.lastTime = now;
-
     this.renderFrame(dt);
-    if (!this.reducedMotion) {
-      this.rafId = window.requestAnimationFrame(this.tick);
-    }
+    this.syncLoop();
   };
+
+  private finishMorph(): void {
+    this.morphProgress = 1;
+    this.isMorphing = false;
+    this.currentShape = this.targetShape;
+    this.holdElapsed = 0;
+    if (this.material) this.material.uniforms.uProgress.value = 1;
+    this.callbacks.onShapeChange(this.currentShape);
+  }
 
   private renderFrame(dt: number): void {
     if (this.isDisposed || !this.material) return;
 
-    if (!this.isPaused && !this.reducedMotion) {
+    if (dt > 0) {
       this.elapsedTime += dt;
-
-      if (this.isMorphing) {
-        this.morphProgress += dt / MORPH_SETTINGS.timing.morphDurationSec;
-        if (this.morphProgress >= 1.0) {
-          this.morphProgress = 1.0;
-          this.isMorphing = false;
-          this.currentShape = this.targetShape;
-          this.holdElapsed = 0;
-          this.callbacks.onShapeChange(this.currentShape);
-        }
-        this.material.uniforms.uProgress.value = this.morphProgress;
-      } else {
+      const timing = MORPH_SETTINGS.timing;
+      if (!this.isMorphing) {
         this.holdElapsed += dt;
-        if (this.holdElapsed >= MORPH_SETTINGS.timing.holdDurationSec) {
-          const next: MorphShapeId = this.currentShape === 'brain' ? 'monogram' : 'brain';
-          this.startMorph(next);
+        const hold = timing.holdDurationSec[this.currentShape];
+        if (this.holdElapsed >= hold) {
+          const overflow = this.holdElapsed - hold;
+          this.startMorph();
+          this.morphProgress = overflow / timing.morphDurationSec;
+        }
+      } else {
+        this.morphProgress += dt / timing.morphDurationSec;
+      }
+      if (this.isMorphing) {
+        if (this.morphProgress >= 1) {
+          const overflow = (this.morphProgress - 1) * timing.morphDurationSec;
+          this.finishMorph();
+          this.holdElapsed = overflow;
+        } else {
+          this.material.uniforms.uProgress.value = this.morphProgress;
         }
       }
     }
 
+    this.rootGroup.position.y = this.reducedMotion ? 0 : 0.069 * Math.sin(this.elapsedTime * 1.6);
     // Restrained sculpture rotation (3/4 anatomical brain ↔ front-angled YR. monogram)
     const activeRotShape = this.isMorphing ? this.targetShape : this.currentShape;
+    const time = this.reducedMotion ? 0 : this.elapsedTime;
     const targetRotY =
       activeRotShape === 'brain'
-        ? 0.92 + Math.sin(this.elapsedTime * 0.24) * 0.22
-        : -0.06 + Math.sin(this.elapsedTime * 0.28) * 0.08;
+        ? 0.92 + Math.sin(time * 0.92) * 0.29
+        : -0.06 + Math.sin(time * 1.35) * 0.13;
     const targetRotX =
       activeRotShape === 'brain'
-        ? 0.14 + Math.cos(this.elapsedTime * 0.19) * 0.06
-        : 0.03 + Math.cos(this.elapsedTime * 0.22) * 0.03;
+        ? 0.14 + Math.cos(time * 1.2) * 0.09
+        : 0.03 + Math.cos(time * 1.2) * 0.055;
 
-    const rotAlpha = this.reducedMotion || dt === 0 ? 1 : 1 - Math.exp(-dt * 2.1);
+    const rotAlpha = dt === 0 ? (this.isMorphing ? 0 : 1) : 1 - Math.exp(-dt * 2.1);
     this.rootGroup.rotation.y += (targetRotY - this.rootGroup.rotation.y) * rotAlpha;
     this.rootGroup.rotation.x += (targetRotX - this.rootGroup.rotation.x) * rotAlpha;
 
     // Smooth camera parallax
-    const pAlpha = this.reducedMotion || dt === 0 ? 1 : 1 - Math.exp(-dt * MORPH_SETTINGS.camera.damping);
+    const pAlpha = 1 - Math.exp(-dt * 16);
+    this.hover += (Number(this.hovering) - this.hover) * (1 - Math.exp(-dt * 9));
+    this.material.uniforms.uHover.value = this.hover;
     this.smoothPointerX += (this.pointerNormX - this.smoothPointerX) * pAlpha;
     this.smoothPointerY += (this.pointerNormY - this.smoothPointerY) * pAlpha;
 
-    this.camera.position.x = this.reducedMotion ? 0 : this.smoothPointerX * MORPH_SETTINGS.camera.parallaxX;
-    this.camera.position.y = 0.05 + (this.reducedMotion ? 0 : this.smoothPointerY * MORPH_SETTINGS.camera.parallaxY);
+    this.camera.position.x = this.reducedMotion ? 0 : this.hover * this.smoothPointerX * MORPH_SETTINGS.camera.parallaxX;
+    this.camera.position.y = 0.05 + (this.reducedMotion ? 0 : this.hover * this.smoothPointerY * MORPH_SETTINGS.camera.parallaxY);
     this.camera.lookAt(0, 0, 0);
 
     this.material.uniforms.uTime.value = this.elapsedTime;
@@ -423,7 +450,8 @@ export class MorphScene {
     this.resizeObserver.disconnect();
     this.intersectionObserver.disconnect();
     document.removeEventListener('visibilitychange', this.handleVisibilityChange);
-    window.removeEventListener('pointermove', this.handlePointerMove);
+    this.renderer.domElement.removeEventListener('pointerleave', this.handleLeave);
+    this.renderer.domElement.removeEventListener('pointermove', this.handlePointerMove);
     this.renderer.domElement.removeEventListener('click', this.handleClick);
     this.renderer.domElement.removeEventListener('webglcontextlost', this.handleContextLost);
     if (this.reducedMotionQuery) {

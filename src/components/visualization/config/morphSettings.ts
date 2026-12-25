@@ -1,6 +1,6 @@
-export type MorphShapeId = 'brain' | 'monogram';
+export type MorphShapeId = 'brain' | 'eye' | 'wave' | 'monogram';
 
-export const MORPH_SEQUENCE: MorphShapeId[] = ['brain', 'monogram'];
+export const MORPH_SEQUENCE: MorphShapeId[] = ['brain', 'eye', 'wave', 'monogram'];
 
 export const MORPH_SETTINGS = {
   seed: 20260425,
@@ -35,8 +35,8 @@ export const MORPH_SETTINGS = {
 
   /** Sequence timing (ms/sec). */
   timing: {
-    holdDurationSec: 5.5,       // 5–6 seconds recognizable hold
-    morphDurationSec: 1.85,     // 1.5–2 seconds cinematic transition
+    holdDurationSec: { brain: 4, eye: 3.5, wave: 3.5, monogram: 3 },
+    morphDurationSec: 2,
     staggerSpread: 0.34,        // Per-particle delay window inside transition
   },
 

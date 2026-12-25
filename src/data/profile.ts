@@ -38,10 +38,10 @@ export const PROFILE: ProfileConfig = {
   resumeSummary:
     'AI/ML-focused Computer Science and Engineering undergraduate at CHRIST University with internship experience at YoungMinds Technology Solutions and hands-on project experience across machine learning, computer vision, and LLM systems. Worked on predictive models and LIME-based explanations for agricultural decision support, a dual-modal audio–image pipeline for produce quality assessment, and a risk-aware semantic caching system for LLM applications. Combines practical experience in model development, data analysis, and Python-based AI application development.',
   aboutPhilosophy:
-    'Understand the data distribution first, choose the simplest model that respects the constraints, and build systems that hold up in production.',
+    'Understand the data first, keep the model simple, and make sure the system holds up outside a notebook.',
   aboutParagraphs: [
-    'My work sits at the intersection of applied machine learning, statistical analysis, and backend systems engineering. Rather than treating models in isolation, I focus on how data pipelines, feature representations, and inference infrastructure behave end to end.',
-    'Currently pursuing my B.Tech in Computer Science and Engineering (AI & ML) at CHRIST University, Bengaluru, I have built projects ranging from dual-modal acoustic-visual ML pipelines for edge hardware to complexity-aware semantic caching gateways for LLM inference and full-stack academic systems.',
+    'I focus on applied machine learning, data analysis, and the backend systems around them—from preprocessing and feature design to serving and evaluation.',
+    'I am completing a B.Tech in Computer Science and Engineering (AI & ML) at CHRIST University, Bengaluru. Recent work includes a dual-modal produce grading prototype, a guarded semantic cache for LLM calls, a multilingual civic grievance classifier, and a role-based academic portal.',
   ],
   coreStackGroups: [
     {
