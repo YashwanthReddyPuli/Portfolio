@@ -90,27 +90,26 @@ export function Navbar() {
       setMobileOpen(false);
       if (location.pathname !== '/') {
         navigate(`/${href}`);
-        window.setTimeout(() => {
-          document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-        }, 80);
         return;
       }
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      document.querySelector(href)?.scrollIntoView();
     },
     [location.pathname, navigate]
   );
+
+  const closeMenu = useCallback(() => setMobileOpen(false), []);
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     setMobileOpen(false);
     if (location.pathname === '/') {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0 });
     }
   };
 
   return (
     <>
-      <header
+      <header id="site-header"
         className={`no-print fixed inset-x-0 top-0 z-[var(--z-nav)] h-[var(--nav-height)] transition-[background-color,border-color,backdrop-filter] duration-[var(--duration-hover)] [transition-timing-function:var(--ease-editorial)] ${
           scrolled
             ? 'border-b border-[var(--color-border)] bg-[var(--color-nav-scrolled)] backdrop-blur-md'
@@ -136,6 +135,7 @@ export function Navbar() {
                 <li key={item.id}>
                   <a
                     href={item.href}
+                    aria-current={currentActiveId === item.id ? 'location' : undefined}
                     data-active={currentActiveId === item.id ? 'true' : undefined}
                     onClick={(e) => {
                       e.preventDefault();
@@ -186,7 +186,7 @@ export function Navbar() {
       <MobileMenu
         open={mobileOpen}
         activeId={currentActiveId}
-        onClose={() => setMobileOpen(false)}
+        onClose={closeMenu}
         onNavigate={handleNavigate}
       />
     </>

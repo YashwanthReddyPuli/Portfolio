@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import { ACTIVE_NAV_ITEMS } from '../../data/navigation';
 import { PROFILE } from '../../data/profile';
@@ -13,36 +13,40 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ open, activeId, onClose, onNavigate }: MobileMenuProps) {
-  useEffect(() => {
-    if (!open) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', handleKey);
+  const ref = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    if (!open || !dialog) return;
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
     document.body.style.overflow = 'hidden';
+    desktop.addEventListener('change', onClose);
     return () => {
-      document.removeEventListener('keydown', handleKey);
-      document.body.style.overflow = '';
+      desktop.removeEventListener('change', onClose);
+      document.body.style.overflow = previousOverflow;
+      dialog.close();
+      document.querySelector<HTMLElement>('[aria-controls="mobile-navigation-drawer"]')?.focus({ preventScroll: true });
     };
   }, [open, onClose]);
 
   if (!open) return null;
 
   return (
-    <div
+    <dialog
+      ref={ref}
+      onCancel={onClose}
       id="mobile-navigation-drawer"
-      role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"
-      className="fixed inset-0 z-[var(--z-mobile-menu)] flex flex-col bg-[var(--color-bg)] md:hidden"
+      className="fixed inset-0 m-0 flex h-dvh max-h-none w-full max-w-none flex-col overflow-y-auto bg-[var(--color-bg)] p-0 text-[var(--color-text)]"
     >
       <div className="ds-container flex h-[var(--nav-height)] items-center justify-between border-b border-[var(--color-border)]">
         <a
           href="#top"
           onClick={(e) => {
             e.preventDefault();
-            onClose();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            onNavigate('#top');
           }}
           className="font-[var(--font-display)] text-xl font-semibold tracking-[-0.04em] text-[var(--color-text)]"
         >
@@ -100,6 +104,6 @@ export function MobileMenu({ open, activeId, onClose, onNavigate }: MobileMenuPr
           </div>
         </div>
       </nav>
-    </div>
+    </dialog>
   );
 }

@@ -26,6 +26,7 @@ export interface CaseStudy {
   decisions: CaseStudyDecision[];
   results: string;
   limitations: string;
+  evidence?: string;
   benchmark?: {
     caption: string;
     rows: BenchmarkRow[];
@@ -64,9 +65,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     results:
-      'Evaluated the audio, visual, and fused models across three quality grades using per-class precision, recall, F1 scores, and confusion matrices. The interactive preview above is illustrative and does not run live inference.',
+      'On three test pairs, audio and vision each got two right. Audio rated the borderline sample as good. Vision rated the bad sample as borderline. Combining both signals got all three right.',
     limitations:
-      'Built as a prototype rather than a production sorter. Consistent microphone placement, background noise, and lighting variation remain open challenges for broader generalization.',
+      'With one example per grade, this is a prototype check. Estimating accuracy requires a larger independent test across different lighting and recording conditions.',
+    evidence: 'https://github.com/YashwanthReddyPuli/Tapeye/blob/main/models/system_evaluation_report.txt',
     nextSlug: 'sentinelcache',
   },
   {
@@ -95,11 +97,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     results:
-      'Evaluated across 45 labelled prompt pairs comparing a fixed 0.92 threshold, an adaptive policy, and the hybrid guarded policy. Guards eliminated false matches at the cost of lower cache reuse.',
+      'Across 45 prompt pairs, the guard cut false matches from five to zero. Correct matches fell from five to three.',
     limitations:
-      'The evaluation covers 45 labelled prompt pairs rather than production traffic. Stricter guarding cuts hit rate from 22.2% to 11.1%, so deployments need to weigh safety against cost savings.',
+      'Only 3 of 25 reusable answers were served. The other 22 still required a model call.',
+    evidence: 'https://github.com/YashwanthReddyPuli/Sentinel-Cache/blob/main/eval/results.json',
     benchmark: {
-      caption: 'Sentinel-Cache README evaluation (45 labelled prompt pairs)',
+      caption: 'SentinelCache evaluation (45 labelled prompt pairs)',
       rows: [
         { policy: 'Fixed (0.92)', falseMatches: '5', precision: '0.50', hitRate: '22.2%' },
         { policy: 'Adaptive', falseMatches: '2', precision: '0.71', hitRate: '15.6%' },
@@ -107,7 +110,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           policy: 'Hybrid Guard',
           falseMatches: '0',
           precision: '1.00',
-          hitRate: '11.1%',
+          hitRate: '6.7%',
           highlight: true,
         },
       ],

@@ -38,6 +38,23 @@ export interface MorphSceneCallbacks {
   onError: () => void;
 }
 
+// Keep only the most recent CPU samples. Each scene owns its GPU buffers.
+async function sampleShapes(count: number) {
+  const [brain, monogram] = await Promise.all([sampleBrainMesh(count), sampleMonogram(count)]);
+  return { brain, monogram, eye: sampleSignal('eye', count), wave: sampleSignal('wave', count) };
+}
+
+let samples: { count: number; data: ReturnType<typeof sampleShapes> } | undefined;
+function loadShapes(count: number) {
+  if (samples?.count === count) return samples.data;
+  const data = sampleShapes(count);
+  samples = { count, data };
+  void data.catch(() => {
+    if (samples?.data === data) samples = undefined;
+  });
+  return data;
+}
+
 export class MorphScene {
   private readonly container: HTMLElement;
   private readonly callbacks: MorphSceneCallbacks;
@@ -96,7 +113,7 @@ export class MorphScene {
     this.isMobile = budget.isMobile;
 
     this.renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: false, // Point edges are smoothed by the fragment shader.
       alpha: true,
       powerPreference: 'high-performance',
     });
@@ -150,16 +167,10 @@ export class MorphScene {
 
   private async initAssets(particleCount: number): Promise<void> {
     try {
-      const [brain, monogram] = await Promise.all([
-        sampleBrainMesh(particleCount),
-        sampleMonogram(particleCount),
-      ]);
+      this.shapes = await loadShapes(particleCount);
       if (this.isDisposed) return;
-
-      this.shapes.eye = sampleSignal('eye', particleCount);
-      this.shapes.wave = sampleSignal('wave', particleCount);
-      this.shapes.brain = brain;
-      this.shapes.monogram = monogram;
+      const { brain, monogram } = this.shapes;
+      if (!brain || !monogram) throw new Error('Incomplete particle shapes');
 
       const rng = createSeededRandom(MORPH_SETTINGS.seed + 303);
       const randoms = new Float32Array(particleCount);
@@ -367,6 +378,12 @@ export class MorphScene {
     this.rafId = 0;
     if (!this.canPlay) return;
     const dt = Math.max(0, now - this.lastTime) / 1000;
+    // Keep full detail, but avoid drawing identical-looking idle frames on fast displays.
+    const fps = this.isMorphing || this.hovering || this.hover > 0.02 ? 60 : 30;
+    if (dt < 1 / fps - 0.001) {
+      this.syncLoop();
+      return;
+    }
     this.lastTime = now;
     this.renderFrame(dt);
     this.syncLoop();

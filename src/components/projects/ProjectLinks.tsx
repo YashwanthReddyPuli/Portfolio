@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { TextLink } from '../ui/TextLink';
 
@@ -26,6 +26,7 @@ export function ProjectLinks({
   githubUrl,
   liveDemoUrl,
 }: ProjectLinksProps) {
+  const { key } = useLocation();
   if (!caseStudyRoute && !githubUrl && !liveDemoUrl) return null;
 
   return (
@@ -33,6 +34,7 @@ export function ProjectLinks({
       {caseStudyRoute && (
         <Link
           to={caseStudyRoute}
+          state={{ originKey: key }}
           className="group inline-flex items-center gap-1.5 font-medium text-[var(--color-text)] transition-colors duration-[var(--duration-micro)] hover:text-[var(--color-accent)]"
         >
           <span>Case study</span>

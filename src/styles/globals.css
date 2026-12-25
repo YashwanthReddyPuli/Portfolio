@@ -134,3 +134,15 @@
     display: none !important;
   }
 }
+
+/* Keep anchor destinations and keyboard focus clear of the fixed header. */
+html { scroll-padding-top: var(--nav-height); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes portfolio-arrive {
+    from { opacity: .55; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  main#main-content:not(:has(#top)) > .ds-container {
+    animation: portfolio-arrive .28s var(--ease-editorial);
+  }
+}

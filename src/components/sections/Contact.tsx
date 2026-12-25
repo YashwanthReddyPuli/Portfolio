@@ -1,82 +1,61 @@
-import { ArrowUpRight, Download, Mail } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Check, Copy, Download } from 'lucide-react';
 import { SOCIAL } from '../../data/social';
 import { Container } from '../layout/Container';
-import { SectionHeading } from '../ui/SectionHeading';
-import { SectionLabel } from '../ui/SectionLabel';
-import { TextLink } from '../ui/TextLink';
+import { PaperPlane } from './PaperPlane';
+import './Contact.css';
 
 export function Contact() {
+  const [message, setMessage] = useState('');
+  const timer = useRef<number | undefined>(undefined);
+  const address = useRef<HTMLAnchorElement>(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  async function copyAddress() {
+    let result = 'Copied';
+    try {
+      await navigator.clipboard.writeText(SOCIAL.email);
+    } catch {
+      const selection = window.getSelection();
+      if (address.current && selection) {
+        selection.selectAllChildren(address.current);
+        result = 'Email selected. Copy manually.';
+      } else result = 'Select the address to copy it.';
+    }
+    clearTimeout(timer.current);
+    setMessage(result);
+    timer.current = window.setTimeout(() => setMessage(''), 2800);
+  }
+
   return (
-    <section id="contact" className="ds-section">
-      <Container>
-        <div className="mb-12 border-b border-[var(--color-border)] pb-8 md:mb-14">
-          <SectionLabel label="Contact" />
-          <SectionHeading>Get in touch</SectionHeading>
-        </div>
-
-        <div className="ds-grid items-start">
-          <div className="col-span-4 min-w-0 md:col-span-4 lg:col-span-7">
-            <p className="type-body max-w-xl">
-              Open to ML, data science, and applied AI internships or research
-              collaborations.
-            </p>
-            <div className="mt-7">
-              <TextLink
-                href={`mailto:${SOCIAL.email}`}
-                className="font-[var(--font-display)] text-2xl font-medium tracking-[-0.02em] text-[var(--color-text)] sm:text-3xl"
-              >
-                <Mail
-                  className="h-5 w-5 shrink-0 text-[var(--color-accent)]"
-                  strokeWidth={1.7}
-                  aria-hidden="true"
-                />
-                <span>{SOCIAL.email}</span>
-              </TextLink>
-            </div>
+    <section id="contact" className="ds-section" aria-labelledby="contact-heading">
+      <Container className="contact-layout">
+        <div className="contact-copy">
+          <p className="font-[var(--font-mono)] text-[13px] tracking-[0.04em] text-[var(--color-text-muted)]">
+            04 / CONTACT
+          </p>
+          <h2 id="contact-heading">Let’s talk<span>.</span></h2>
+          <p className="contact-note">Open to AI/ML internships and research collaborations.</p>
+          <div className="contact-address">
+            <a ref={address} href={`mailto:${SOCIAL.email}`}>{SOCIAL.email}</a>
+            <button type="button" onClick={copyAddress} aria-label="Copy email address" title="Copy email address">
+              {message === 'Copied' ? <Check aria-hidden /> : <Copy aria-hidden />}
+            </button>
+            <span role="status">{message}</span>
           </div>
-
-          <div className="col-span-4 min-w-0 md:col-span-4 lg:col-span-5">
-            <div className="divide-y divide-[var(--color-border)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]">
-              <a
-                href={SOCIAL.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex min-h-[54px] items-center justify-between px-5 py-3.5 text-sm text-[var(--color-text)] transition-colors duration-[var(--duration-micro)] hover:bg-[var(--color-bg-secondary)]"
-              >
-                <span>GitHub</span>
-                <span className="inline-flex items-center gap-1.5 text-[var(--color-accent)]">
-                  <span>Repositories</span>
-                  <ArrowUpRight className="ds-icon-shift-ur h-4 w-4" aria-hidden="true" />
-                </span>
-              </a>
-
-              <a
-                href={SOCIAL.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex min-h-[54px] items-center justify-between px-5 py-3.5 text-sm text-[var(--color-text)] transition-colors duration-[var(--duration-micro)] hover:bg-[var(--color-bg-secondary)]"
-              >
-                <span>LinkedIn</span>
-                <span className="inline-flex items-center gap-1.5 text-[var(--color-accent)]">
-                  <span>Profile</span>
-                  <ArrowUpRight className="ds-icon-shift-ur h-4 w-4" aria-hidden="true" />
-                </span>
-              </a>
-
-              <a
-                href={SOCIAL.resumePdfPath}
-                download={SOCIAL.resumeFileName}
-                className="group flex min-h-[54px] items-center justify-between px-5 py-3.5 text-sm text-[var(--color-text)] transition-colors duration-[var(--duration-micro)] hover:bg-[var(--color-bg-secondary)]"
-              >
-                <span>Resume</span>
-                <span className="inline-flex items-center gap-1.5 text-[var(--color-accent)]">
-                  <span>Download PDF</span>
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </a>
-            </div>
+          <div className="contact-links">
+            <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer">
+              GitHub <ArrowUpRight aria-hidden />
+            </a>
+            <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn <ArrowUpRight aria-hidden />
+            </a>
+            <a href={SOCIAL.resumePdfPath} download={SOCIAL.resumeFileName}>
+              Resume <Download aria-hidden />
+            </a>
           </div>
         </div>
+        <PaperPlane />
       </Container>
     </section>
   );

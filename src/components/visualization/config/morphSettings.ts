@@ -108,9 +108,8 @@ export function isWebGLAvailable(): boolean {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
   try {
     const canvas = document.createElement('canvas');
-    const gl =
-      canvas.getContext('webgl2', { antialias: true, alpha: true }) ||
-      canvas.getContext('webgl', { antialias: true, alpha: true });
+    const gl = canvas.getContext('webgl2');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
     return Boolean(gl);
   } catch {
     return false;

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Container } from '../components/layout/Container';
 import { GitHubMark } from '../components/projects/ProjectLinks';
@@ -42,13 +42,13 @@ function renderPreview(previewId: ProjectPreviewId) {
 }
 
 export function CaseStudy() {
+  const { state } = useLocation();
   const { slug } = useParams<{ slug: string }>();
-  const navigate = useNavigate();
   const study = slug ? getCaseStudyBySlug(slug) : undefined;
   const nextStudy = study ? getCaseStudyBySlug(study.nextSlug) : undefined;
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [slug]);
 
   if (!study) {
@@ -58,7 +58,7 @@ export function CaseStudy() {
           <p className="text-sm text-[var(--color-text-muted)]">Project not found.</p>
           <div className="mt-6">
             <Link
-              to="/#projects"
+              to="/#projects" state={{ restoreKey: state?.originKey }}
               className="inline-flex items-center gap-2 text-sm text-[var(--color-text)] hover:text-[var(--color-accent)]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -70,13 +70,6 @@ export function CaseStudy() {
     );
   }
 
-  const handleBack = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (window.history.length > 1) {
-      e.preventDefault();
-      navigate(-1);
-    }
-  };
-
   return (
     <main
       id="main-content"
@@ -85,8 +78,7 @@ export function CaseStudy() {
       <Container className="max-w-[54rem]">
         {/* 1. Back to work */}
         <Link
-          to="/#projects"
-          onClick={handleBack}
+          to="/#projects" state={{ restoreKey: state?.originKey }}
           className="inline-flex items-center gap-2 text-sm text-[var(--color-text-secondary)] transition-colors duration-[var(--duration-micro)] hover:text-[var(--color-text)]"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
@@ -239,6 +231,12 @@ export function CaseStudy() {
             <p className="mt-5 max-w-[65ch] text-base leading-[1.7] text-[var(--color-text-muted)] sm:text-[17px]">
               {study.limitations}
             </p>
+            {study.evidence && (
+              <a href={study.evidence} target="_blank" rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-1 text-sm hover:text-[var(--color-accent)]">
+                View evaluation data <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
           </section>
         </div>
 
@@ -250,7 +248,7 @@ export function CaseStudy() {
           >
             <p className="text-[13px] text-[var(--color-text-muted)]">Next project</p>
             <Link
-              to={nextStudy.route}
+              to={nextStudy.route} state={{ originKey: state?.originKey }}
               className="group mt-2 inline-flex items-center gap-3 font-[var(--font-display)] text-2xl font-medium tracking-[-0.02em] text-[var(--color-text)] transition-colors duration-[var(--duration-micro)] hover:text-[var(--color-accent)] sm:text-3xl"
             >
               <span>{nextStudy.title}</span>

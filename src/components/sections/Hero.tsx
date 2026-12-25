@@ -8,7 +8,7 @@ import { LatentSpace } from '../visualization/LatentSpace';
 
 export function Hero() {
   const scrollToWork = () => {
-    document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
+    document.querySelector('#projects')?.scrollIntoView();
   };
 
   return (

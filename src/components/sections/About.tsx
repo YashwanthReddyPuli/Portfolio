@@ -33,6 +33,25 @@ export function About() {
             >
               About me<span className="text-[var(--color-accent)]">.</span>
             </h2>
+            <div className="mt-10 hidden max-w-[320px] lg:block">
+              <svg viewBox="0 0 320 126" aria-hidden="true" className="w-full">
+                <defs>
+                  <pattern id="about-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <circle cx="5" cy="5" r=".8" fill="#555" />
+                  </pattern>
+                </defs>
+                <rect width="320" height="126" fill="url(#about-grid)" />
+                <g fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round">
+                  <path opacity=".35" d="M0 100h319M25 110h269M18 93h28V70h13v23h9V58h16v35h12V69h11m97 24V63h12v30h9V49h14v44h7V65h22v28h30"/>
+                  <path d="M68 100V87h29V67h14V54h10v13h13V51h6q15-29 30 0h6v16h13V54h10v13h14v20h29v13M108 100V77h94v23M155 27v10M131 100V84h48v16M147 100q8-21 16 0M111 54q5-14 10 0m68 0q5-14 10 0"/>
+                  <path strokeDasharray="2 4" d="M102 73h106M113 89h15m54 0h16M139 60h32"/>
+                </g>
+                <circle cx="239" cy="29" r="10" fill="var(--color-accent)" />
+              </svg>
+              <p className="mt-3 flex justify-between font-[var(--font-mono)] text-xs text-[var(--color-text-secondary)]">
+                Bengaluru, India <span>IST · UTC+5:30</span>
+              </p>
+            </div>
           </div>
 
           <div className="min-w-0 max-w-[64ch] space-y-6 text-base leading-[1.7] text-[var(--color-text-secondary)] sm:text-[18px] lg:text-[19px]">
@@ -43,24 +62,19 @@ export function About() {
             </p>
 
             <p>
-              Most of my projects start with a question.{' '}
+              Two questions I’ve been working on
               <Link
                 to="/work/tapeye"
-                className="ds-underline-link text-[var(--color-text)] transition-colors duration-[var(--duration-micro)] hover:text-[var(--color-accent)]"
+                className="mt-3 flex items-center justify-between gap-4 border-b border-[var(--color-border)] pb-3 text-[var(--color-text)] transition-colors after:text-[var(--color-accent)] after:content-['↗'] hover:text-[var(--color-accent)]"
               >
                 Can you tell if a fruit is good by tapping it?
               </Link>{' '}
               <Link
                 to="/work/sentinelcache"
-                className="ds-underline-link text-[var(--color-text)] transition-colors duration-[var(--duration-micro)] hover:text-[var(--color-accent)]"
+                className="mt-3 flex items-center justify-between gap-4 border-b border-[var(--color-border)] pb-3 text-[var(--color-text)] transition-colors after:text-[var(--color-accent)] after:content-['↗'] hover:text-[var(--color-accent)]"
               >
                 When is it safe for an AI system to reuse an answer?
               </Link>
-            </p>
-
-            <p>
-              I enjoy taking questions like these, building something around them and
-              figuring out where it breaks.
             </p>
 
             <p>
