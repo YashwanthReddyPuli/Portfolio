@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Foundational Animations & Interaction Transitions
+   Easing: cubic-bezier(0.22, 1, 0.36, 1)
+   ========================================================================== */
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-enter {
+  animation: hero-enter var(--duration-enter) var(--ease-editorial) both;
+}
+
+.animate-hero-delay-1 {
+  animation-delay: 80ms;
+}
+
+.animate-hero-delay-2 {
+  animation-delay: 160ms;
+}
+
+.animate-hero-delay-3 {
+  animation-delay: 240ms;
+}
+
+.animate-hero-delay-4 {
+  animation-delay: 320ms;
+}
+
+/* Animated Underline Link */
+.ds-underline-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  transition: color var(--duration-micro) var(--ease-editorial);
+}
+
+.ds-underline-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-hover) var(--ease-editorial);
+}
+
+.ds-underline-link:hover::after,
+.ds-underline-link:focus-visible::after,
+.ds-underline-link[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+.ds-underline-link[data-active='true'] {
+  color: var(--color-text);
+}
+
+/* Subtle Directional Icon Shift */
+.ds-icon-shift-ur {
+  transition: transform var(--duration-micro) var(--ease-editorial);
+}
+
+.group:hover .ds-icon-shift-ur,
+a:hover > .ds-icon-shift-ur,
+button:hover > .ds-icon-shift-ur {
+  transform: translate(2px, -2px);
+}
+
+.ds-icon-shift-dr {
+  transition: transform var(--duration-micro) var(--ease-editorial);
+}
+
+.group:hover .ds-icon-shift-dr,
+a:hover > .ds-icon-shift-dr,
+button:hover > .ds-icon-shift-dr {
+  transform: translate(2px, 2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .ds-underline-link::after,
+  .ds-icon-shift-ur,
+  .ds-icon-shift-dr {
+    transition: none;
+  }
+}

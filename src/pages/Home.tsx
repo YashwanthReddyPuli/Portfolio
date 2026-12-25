@@ -1,16 +1,16 @@
-import { About } from '../components/About';
-import { Contact } from '../components/Contact';
-import { Hero } from '../components/Hero';
-import { Projects } from '../components/Projects';
-import { Skills } from '../components/Skills';
+import { About } from '../components/sections/About';
+import { Contact } from '../components/sections/Contact';
+import { Expertise } from '../components/sections/Expertise';
+import { Hero } from '../components/sections/Hero';
+import { SelectedWork } from '../components/sections/SelectedWork';
 
 export function Home() {
   return (
     <main id="main-content">
       <Hero />
+      <SelectedWork />
       <About />
-      <Projects />
-      <Skills />
+      <Expertise />
       <Contact />
     </main>
   );

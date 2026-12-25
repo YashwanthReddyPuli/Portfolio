@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./typography.css";
+@import "./animations.css";
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: var(--leading-body);
+    min-height: 100svh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: var(--weight-medium);
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #F5F4F0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Editorial Container — Max 1400px, responsive horizontal margins */
+.ds-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-pad-x);
+  padding-right: var(--container-pad-x);
+}
+
+/* Editorial 12 / 8 / 4 Responsive Grid */
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .ds-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ds-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+/* Generous Section Spacing:
+   Mobile: 64–96px | Tablet: 88–120px | Desktop: 120–180px */
+.ds-section {
+  padding-top: clamp(4rem, 9vw, 9.5rem);
+  padding-bottom: clamp(4rem, 9vw, 9.5rem);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+/* Skip Link for Keyboard Accessibility */
+.ds-skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--space-2);
+  z-index: var(--z-skip-link);
+  padding: 0.625rem 1rem;
+  background-color: var(--color-accent);
+  color: #F5F4F0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  border-radius: var(--radius-sm);
+  transition: top var(--duration-micro) var(--ease-editorial);
+}
+
+.ds-skip-link:focus {
+  top: var(--space-2);
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

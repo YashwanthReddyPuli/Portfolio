@@ -1,66 +1,65 @@
 export interface ProfileConfig {
+  monogram: string;
   shortName: string;
   fullName: string;
+  firstName: string;
+  lastName: string;
+  availability: string;
+  designation: string;
+  heroDescription: string;
+  degreeShort: string;
   degree: string;
+  degreePeriod: string;
   university: string;
   location: string;
-  headline: [string, string];
-  subheadline: string;
-  supportingIntro: string;
+  resumeSummary: string;
+  aboutPhilosophy: string;
   aboutParagraphs: string[];
-  email: string;
-  phone: string;
-  // Update these URLs with your exact public handles
-  githubUrl: string;
-  linkedinUrl: string;
-  resumeRoute: string;
-  resumePdfPath: string;
-  resumeFileName: string;
-  currentFocus: string[];
-  areasOfInterest: string[];
-  metadataNotes: { label: string; value: string }[];
+  coreStackGroups: { category: string; items: string }[];
+  interests: string;
+  exploring: string;
 }
 
 export const PROFILE: ProfileConfig = {
+  monogram: 'YR',
   shortName: 'Yashwanth Reddy',
   fullName: 'P Balaji Yashwanth Reddy',
+  firstName: 'Yashwanth',
+  lastName: 'Reddy',
+  availability: 'Available for AI/ML internships',
+  designation: 'Machine Learning Engineer',
+  heroDescription:
+    'I build machine learning systems that interpret the physical world and make AI applications more reliable.',
+  degreeShort: 'Computer Science & AI/ML',
   degree: 'B.Tech CSE (AI & ML)',
+  degreePeriod: '2024–2028',
   university: 'CHRIST University, Bengaluru',
   location: 'Bengaluru, India',
-  headline: ['Understanding data.', 'Building intelligence.'],
-  subheadline:
-    'Interested in machine learning, statistical learning and transforming data into meaningful insights and intelligent applications.',
-  supportingIntro:
-    'I am a Computer Science and Engineering student specialising in Artificial Intelligence and Machine Learning, interested in understanding patterns in data, developing predictive models and building intelligent solutions to real-world problems.',
+  resumeSummary:
+    'AI/ML-focused Computer Science and Engineering undergraduate at CHRIST University with internship experience at YoungMinds Technology Solutions and hands-on project experience across machine learning, computer vision, and LLM systems. Worked on predictive models and LIME-based explanations for agricultural decision support, a dual-modal audio–image pipeline for produce quality assessment, and a risk-aware semantic caching system for LLM applications. Combines practical experience in model development, data analysis, and Python-based AI application development.',
+  aboutPhilosophy:
+    'Understand the data distribution first, choose the simplest model that respects the constraints, and build systems that hold up in production.',
   aboutParagraphs: [
     'My work sits at the intersection of applied machine learning, statistical analysis, and backend systems engineering. Rather than treating models in isolation, I focus on how data pipelines, feature representations, and inference infrastructure behave end to end.',
     'Currently pursuing my B.Tech in Computer Science and Engineering (AI & ML) at CHRIST University, Bengaluru, I have built projects ranging from dual-modal acoustic-visual ML pipelines for edge hardware to complexity-aware semantic caching gateways for LLM inference and full-stack academic systems.',
   ],
-  email: 'yashureddy4044@gmail.com',
-  phone: '+91 9121580133',
-  githubUrl: 'https://github.com/YashwanthReddyPuli',
-  linkedinUrl: 'https://www.linkedin.com/in/p-balaji-yashwanth-reddy-455586315/',
-  resumeRoute: '/resume',
-  resumePdfPath: '/P_Balaji_Yashwanth_Reddy_Resume.pdf',
-  resumeFileName: 'P_Balaji_Yashwanth_Reddy_Resume.pdf',
-  currentFocus: [
-    'Sensor-fusion ML & edge inference',
-    'Semantic caching & LLM routing systems',
-    'Image-based Structural Health Monitoring',
-    'Statistical learning & experimental rigor',
+  coreStackGroups: [
+    {
+      category: 'Machine Learning & Data Science',
+      items:
+        'Python · NumPy · Pandas · Scikit-learn · Statistical Analysis · Exploratory Data Analysis (EDA)',
+    },
+    {
+      category: 'Deep Learning & AI',
+      items: 'PyTorch · TensorFlow · OpenCV · Computer Vision · Deep Learning',
+    },
+    {
+      category: 'LLM & Applied AI',
+      items: 'LangChain · LLM Applications · Semantic Search · Vector Databases',
+    },
   ],
-  areasOfInterest: [
-    'Machine Learning',
-    'Data Science & EDA',
-    'Statistical Analysis',
-    'Computer Vision',
-    'Deep Learning',
-    'Applied AI & Backend Systems',
-  ],
-  metadataNotes: [
-    { label: 'DEGREE', value: 'B.Tech CSE (AIML), 2024–2028' },
-    { label: 'INSTITUTION', value: 'CHRIST University, Bengaluru' },
-    { label: 'FOCUS', value: 'ML, Applied Systems & Data Science' },
-    { label: 'PRIMARY STACK', value: 'Python, FastAPI, TensorFlow, React' },
-  ],
+  interests:
+    'Machine Learning, Data Science, Statistical Learning, Deep Learning, Computer Vision, Applied AI, Model Evaluation and Data Engineering.',
+  exploring:
+    'Edge AI & Sensor Fusion, LLM Inference Optimization, Semantic Caching, Retrieval-Augmented Generation (RAG), MLOps and Production ML Systems.',
 };

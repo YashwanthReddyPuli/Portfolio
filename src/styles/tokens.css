@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Design System Tokens — Dark Mode Permanent
+   Cinematic Minimalism × Applied AI × Editorial Design
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Core Dark Palette */
+  --color-bg: #090909;
+  --color-bg-secondary: #111111;
+  --color-surface: #181818;
+  --color-text: #F5F4F0;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #858585;
+  --color-accent: #FF572F;
+  --color-accent-hover: #FF704D;
+  --color-border: #292929;
+  --color-nav-scrolled: rgba(9, 9, 9, 0.82);
+
+  /* About Artwork Tokens */
+  --art-bg: #111111;
+  --art-primary: #202020;
+  --art-secondary: #292929;
+  --art-anchor: #181818;
+  --art-border: #333333;
+  --art-accent-secondary: #C63C14;
+
+  /* Typography Families (locally bundled via @fontsource) */
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Geist Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Font Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Letter Spacing */
+  --tracking-display: -0.04em;
+  --tracking-heading: -0.03em;
+  --tracking-subhead: -0.02em;
+  --tracking-body: -0.005em;
+  --tracking-mono: 0.01em;
+
+  /* Line Heights */
+  --leading-display: 0.94;
+  --leading-heading: 1.05;
+  --leading-subhead: 1.25;
+  --leading-body: 1.65;
+  --leading-mono: 1.5;
+
+  /* 8px-Based Spacing Scale */
+  --space-1: 0.5rem;    /* 8px */
+  --space-2: 1rem;      /* 16px */
+  --space-3: 1.5rem;    /* 24px */
+  --space-4: 2rem;      /* 32px */
+  --space-5: 2.5rem;    /* 40px */
+  --space-6: 3rem;      /* 48px */
+  --space-8: 4rem;      /* 64px */
+  --space-10: 5rem;     /* 80px */
+  --space-11: 5.5rem;   /* 88px */
+  --space-12: 6rem;     /* 96px */
+  --space-15: 7.5rem;   /* 120px */
+  --space-20: 10rem;    /* 160px */
+  --space-22: 11.25rem; /* 180px */
+
+  /* Layout & Container */
+  --container-max: 1400px;
+  --container-pad-x: clamp(1.25rem, 4vw, 3.5rem);
+  --nav-height: 4.5rem; /* 72px */
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+
+  /* Borders */
+  --border-width: 1px;
+
+  /* Motion — Restrained Foundational Timing */
+  --duration-micro: 180ms;
+  --duration-hover: 260ms;
+  --duration-enter: 650ms;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-Index Layers */
+  --z-base: 0;
+  --z-elevated: 10;
+  --z-nav: 40;
+  --z-mobile-menu: 50;
+  --z-skip-link: 60;
+}
